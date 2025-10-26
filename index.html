@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 7 - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f7f8fa;
+    }
+    h3 {
+      color: #333;
+      margin-top: 40px;
+    }
+    button {
+      margin: 5px;
+      padding: 6px 10px;
+      border: none;
+      background-color: #2c97de;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1a6fa7;
+    }
+    #panel {
+      background-color: #e0f0ff;
+      padding: 15px;
+      margin-top: 10px;
+      width: 200px;
+    }
+    #box {
+      width: 100px;
+      height: 100px;
+      background-color: rgb(243, 153, 143);
+      position: relative;
+      margin-top: 10px;
+    }
+    #ball {
+      width: 50px;
+      height: 50px;
+      background-color: rgb(250, 213, 164);
+      border-radius: 50%;
+      position: relative;
+    }
+    input {
+      margin: 5px;
+      padding: 5px;
+    }
+    #image, #myImg {
+    width: 150px; /* ширина картинки */
+    height: auto; /* пропорциональная высота */
+    }
+</style>
+
+  </style>
+</head>
+<body>
+
+<h2>Assignment 7 – jQuery</h2>
+
+<!-- Part 1 -->
+<h3>Part 1: Getting Started</h3>
+<p id="text1">Original text</p>
+<button id="changeText">Change Text</button>
+
+<!-- Part 2 -->
+<h3>Part 2: Effects</h3>
+<p id="para">👀 Peek-a-boo! You can hide or show me.</p>
+<button id="hide">Hide</button>
+<button id="show">Show</button>
+<button id="toggle">Toggle</button>
+
+<br><br>
+<img id="image" src="web7.jpg" alt="example image">
+<br>
+<button id="fadeOut">Fade Out</button>
+<button id="fadeIn">Fade In</button>
+<button id="fadeToggle">Fade Toggle</button>
+
+<br><br>
+<div id="panel">Surprise content is here, click the buttons!</div>
+<button id="slideUp">Slide Up</button>
+<button id="slideDown">Slide Down</button>
+<button id="slideToggle">Slide Toggle</button>
+
+<!-- Part 3 -->
+<h3>Part 3: DOM Manipulation</h3>
+
+<!-- Task 5: List with append / prepend / remove -->
+<ul id="list">
+  <li>Item 1</li>
+</ul>
+<input type="text" id="newItemText" placeholder="Text for new item">
+<button id="add">Add Item</button>
+<button id="prepend">Prepend Item</button>
+<button id="remove">Remove Last</button>
+
+<br><br>
+
+<!-- Task 6: Modify attributes -->
+<img id="myImg" src="web7.1.jpg" alt="image">
+<button id="changeImg">Change Image</button>
+<br>
+<a id="myLink" href="https://tolendievamarzhan-pixel.github.io/assignment6.web1/" target="_blank">Example Link</a>
+<button id="changeLink">Change Link</button>
+
+<br><br>
+<!-- Task 7: Form interaction -->
+<form>
+  Name: <input type="text" id="name"><br>
+  Email: <input type="text" id="email">
+</form>
+<p>Live Preview: <span id="output"></span></p>
+
+<!-- Part 4 -->
+<h3>Part 4: Animations</h3>
+<div id="box"></div>
+<br>
+<button id="animateBasic">Basic Animation</button>
+<button id="animateSeq">Sequential Animation</button>
+<button id="animateCombo">Combined Animation</button>
+
+<!-- Part 5 -->
+<h3>Part 5: Mini Project – Bouncing Ball</h3>
+<div id="ball"></div>
+<br>
+<button id="bounce">Bounce!</button>
+
+<script>
+$(document).ready(function(){
+
+  console.log("jQuery is ready!");
+
+  // Part 1 – Selectors & CSS
+  $("#changeText").click(function(){
+    $("#text1").text("Hello from jQuery!");
+    $("#text1").css({"color": "blue", "font-weight": "bold"});
+  });
+
+  // Part 2 – Effects
+  $("#hide").click(function(){ $("#para").hide(); });
+  $("#show").click(function(){ $("#para").show(); });
+  $("#toggle").click(function(){ $("#para").toggle(); });
+
+  $("#fadeOut").click(function(){ $("#image").fadeOut(); });
+  $("#fadeIn").click(function(){ $("#image").fadeIn(); });
+  $("#fadeToggle").click(function(){ $("#image").fadeToggle(); });
+
+  $("#slideUp").click(function(){ $("#panel").slideUp(); });
+  $("#slideDown").click(function(){ $("#panel").slideDown(); });
+  $("#slideToggle").click(function(){ $("#panel").slideToggle(); });
+
+  // Part 3 – DOM Manipulation
+  // Task 5 – Add / Prepend / Remove
+  $("#add").click(function(){
+    const text = $("#newItemText").val().trim() || "New Item";
+    $("#list").append("<li>" + $('<div>').text(text).html() + "</li>");
+    $("#newItemText").val("");
+  });
+
+  $("#prepend").click(function(){
+    const text = $("#newItemText").val().trim() || "New Item (first)";
+    $("#list").prepend("<li>" + $('<div>').text(text).html() + "</li>");
+    $("#newItemText").val("");
+  });
+
+  $("#remove").click(function(){
+    $("#list li:last").remove();
+  });
+
+  // Task 6 – Modify attributes
+  $("#changeImg").click(function(){
+    $("#myImg").attr("src", "web7.2.jpg");
+  });
+
+  $("#changeLink").click(function(){
+    $("#myLink").attr("href", "https://www.google.com").text("Go to Google");
+  });
+
+  // Task 7 – Form interaction
+  $("#name, #email").keyup(function(){
+    $("#output").text($("#name").val() + " | " + $("#email").val());
+  });
+
+  // Part 4 – Animations
+  $("#animateBasic").click(function(){
+    $("#box").animate({width: "200px", height: "200px", left: "100px"}, 1000);
+  });
+
+  $("#animateSeq").click(function(){
+    $("#box")
+      .animate({left: "200px"}, 1000)
+      .animate({top: "100px"}, 1000)
+      .animate({width: "50px", height: "50px"}, 1000)
+      .animate({left: "0px", top: "0px"}, 1000);
+  });
+
+  $("#animateCombo").click(function(){
+    $("#box").animate({opacity: 0.5, width: "150px", left: "120px"}, 2000);
+  });
+
+  // Part 5 – Mini Project (Bouncing Ball)
+  $("#bounce").click(function(){
+    $("#ball")
+      .animate({left: "400px", top: "200px"}, 800)
+      .animate({top: "0px"}, 800)
+      .animate({left: "0px"}, 800);
+  });
+
+});
+</script>
+</body>
+</html>
